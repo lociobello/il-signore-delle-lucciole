@@ -2,7 +2,7 @@
 
 One-page website for *Il Signore delle Lucciole* (*Lord of the Fireflies*), an animated short film by Lorenzo Bernini.
 
-It is plain HTML, CSS and JavaScript in `index.html`, with images in `img/`. There is no build step.
+It is plain HTML, CSS and JavaScript in `index.html`, `style.css` and `script.js`, with images in `img/`. There is no build step.
 
 ## Run it locally
 

@@ -17,9 +17,12 @@ a:hover{color:var(--glow)}
 .defs{position:absolute;width:0;height:0}
 .type{height:auto;margin-inline:auto;fill:currentColor;overflow:visible}
 
-/* cover: picture and title, visible at once */
-.cover{position:relative;height:100svh;min-height:540px;background:var(--night);color:var(--glow);text-align:center;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(56px,11svh,130px) 20px clamp(36px,8svh,90px)}
+/* cover: picture and title, visible at once. The picture stays put while the page scrolls over it, going dark and out of focus (see the script) */
+.cover{position:relative;height:100svh;min-height:540px;color:var(--glow);text-align:center;display:flex;flex-direction:column;justify-content:space-between;padding:22svh 20px clamp(36px,8svh,90px)}
+.cover picture{display:contents}.cover source{display:none}     /* keeps the picture out of the column, so the top padding alone places the title */
 .cover img,.cover canvas{position:absolute;inset:0;width:100%;height:100%}
+.cover.pinned img,.cover.pinned canvas{position:fixed;inset:0 0 auto;height:100lvh;min-height:540px}
+main{position:relative}     /* above the pinned picture */
 .cover img{object-fit:cover;object-position:50% 100%}
 .cover>div,.cover>p{position:relative}
 .cover h1+.type{margin-top:clamp(16px,2vw,30px)}
