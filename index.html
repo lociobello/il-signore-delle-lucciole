@@ -32,7 +32,8 @@
 <symbol id="t-test" viewBox="-0.5 0 262.0 29.2"><path d="M0.48 22.72L3.55 22.72L5.47 17.56L15.52 17.56L17.44 22.72L20.58 22.72L12.06 0.25L8.98 0.25ZM6.38 15.14L10.50 3.97L14.62 15.14ZM6.38 15.14M24.64 22.72L27.45 22.72L27.45 4.28L27.51 4.28L38.47 22.72L41.61 22.72L41.61 0.25L38.78 0.25L38.78 17.83L38.72 17.83L28.29 0.25L24.64 0.25ZM24.64 22.72M47.97 22.72L50.92 22.72L50.92 0.25L47.97 0.25ZM47.97 22.72M57.28 22.72L60.09 22.72L60.09 3.78L60.15 3.78L67.56 22.72L69.86 22.72L77.25 3.78L77.31 3.78L77.31 22.72L80.12 22.72L80.12 0.25L75.75 0.25L68.76 18.36L61.76 0.25L57.28 0.25ZM57.28 22.72M84.20 22.72L87.26 22.72L89.18 17.56L99.23 17.56L101.15 22.72L104.29 22.72L95.77 0.25L92.70 0.25ZM90.09 15.14L94.21 3.97L98.34 15.14ZM90.09 15.14M119.46 0.25L103.71 0.25L103.71 2.81L110.12 2.81L110.12 22.72L113.05 22.72L113.05 2.81L119.46 2.81ZM119.46 0.25M123.74 22.72L126.69 22.72L126.69 0.25L123.74 0.25ZM123.74 22.72M142.18 22.97C148.96 22.97 152.51 17.31 152.51 11.49C152.51 5.66 149.08 0.00 142.18 0.00C135.40 0.00 131.83 5.66 131.83 11.49C131.83 17.31 135.26 22.97 142.18 22.97ZM142.18 20.38C137.60 20.38 134.85 16.55 134.85 11.49C134.85 6.44 137.60 2.60 142.18 2.60C146.76 2.60 149.51 6.44 149.51 11.49C149.51 16.55 146.76 20.38 142.18 20.38ZM142.18 20.38M157.66 22.72L160.47 22.72L160.47 4.28L160.54 4.28L171.49 22.72L174.63 22.72L174.63 0.25L171.80 0.25L171.80 17.83L171.74 17.83L161.32 0.25L157.66 0.25ZM157.66 22.72M201.29 0.25L185.54 0.25L185.54 2.81L191.94 2.81L191.94 22.72L194.88 22.72L194.88 2.81L201.29 2.81ZM201.29 0.25M221.96 20.16L208.52 20.16L208.52 11.52L218.88 11.52L218.88 8.95L208.52 8.95L208.52 2.81L221.69 2.81L221.69 0.25L205.57 0.25L205.57 22.72L221.96 22.72ZM221.96 20.16M225.28 15.33C225.95 19.81 228.77 22.97 234.53 22.97C239.52 22.97 242.50 20.16 242.50 16.00C242.50 12.42 240.03 10.78 236.55 9.86L232.80 8.86C230.53 8.25 229.05 7.58 229.05 5.69C229.05 3.78 230.56 2.60 233.35 2.60C237.05 2.60 238.20 4.06 239.11 6.60L241.83 5.44C240.67 2.11 238.33 0.00 233.53 0.00C228.77 0.00 226.05 2.41 226.05 5.99C226.05 8.89 228.10 10.60 231.36 11.45L235.11 12.45C238.53 13.35 239.49 14.36 239.49 16.28C239.49 18.63 237.56 20.38 234.53 20.38C230.24 20.38 228.49 17.53 228.19 14.30ZM225.28 15.33M260.29 0.25L244.54 0.25L244.54 2.81L250.95 2.81L250.95 22.72L253.89 22.72L253.89 2.81L260.29 2.81ZM260.29 0.25 "/></symbol></svg>
 
 <header class="cover">
-  <img src="img/cover.jpg" width="1914" height="1074" alt="A dark wood at night, dotted with fireflies. A tall figure stands between the trees, its eyes lit.">
+  <picture><source media="(prefers-reduced-motion:reduce)" srcset="img/cover.jpg"><img src="img/cover-still.jpg" width="1914" height="1074" alt="A dark wood at night, dotted with fireflies. A tall figure stands between the trees, its eyes lit."></picture>
+  <canvas id="wood" aria-hidden="true"></canvas>
   <div>
     <h1><svg class="type title-type" role="img" aria-label="Il Signore delle Lucciole" viewBox="0 0 536.0 123.0"><use href="#t-title"/></svg></h1>
     <svg class="type lord-type" role="img" aria-label="Lord of the Fireflies" viewBox="0 0 236.5 27.4"><use href="#t-lord"/></svg>
@@ -150,13 +151,41 @@
 </section>
 </main>
 
-<footer>
-  <img class="fa" src="img/firefly-a.png" width="108" height="100" alt=""><img class="fb" src="img/firefly-b.png" width="117" height="92" alt=""><img class="fc" src="img/firefly-c.png" width="111" height="104" alt="">
+<footer data-ground="#03060f">
+  <canvas id="walk" aria-hidden="true"></canvas>
   <p><a href="mailto:lorenzobernini98@gmail.com">lorenzobernini98@gmail.com</a><br><a href="https://lorenzo-bernini.com" target="_blank" rel="noopener">lorenzo-bernini.com</a><br><a href="https://www.instagram.com/lorebrnn/" target="_blank" rel="noopener">@lorebrnn</a></p>
   <div class="fine"><span>Il Signore delle Lucciole</span><span>© 2026 Lorenzo Bernini</span></div>
 </footer>
 
 <script>
+/* The cover: cover-still.jpg is cover.jpg without its fireflies. They are drawn here instead, each starting lit where it was painted,
+   then wandering around that spot and glowing on and off in its own time. With reduced motion, cover.jpg is shown as it is. */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const cv=document.getElementById('wood'),g=cv.getContext('2d'),IW=1914,IH=1074;
+  const spots=[[563,614],[94,651],[622,663],[1104,676],[325,678],[1350,677],[1358,679],[1346,695],[527,706],[1098,735],[837,738],[1207,762],[1185,786],[878,796],[1912,797],[429,811],[369,829],[421,875],[1055,890],[240,894],[687,655],[1128,687],[1700,748],[1766,815],[1339,800],[1351,605],[1029,795]];
+  const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(1944),ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+  const flies=spots.map(([x,y])=>({x,y,a:rnd()*6.3,b:rnd()*6.3,c:rnd()*6.3,s:.75+rnd()*.5,far:34+rnd()*34,beat:4+rnd()*4,from:rnd()*.35}));
+  const dx=(f,t)=>Math.sin(t*.31*f.s+f.a)+.45*Math.sin(t*.83*f.s+f.b)+.12*Math.sin(t*2.3*f.s+f.c);
+  const dy=(f,t)=>.6*Math.sin(t*.37*f.s+f.b)+.35*Math.sin(t*.97*f.s+f.c)+.12*Math.sin(t*2.7*f.s+f.a);
+  let W,H,D,t=0,last=0,seen=true;
+  const paint=()=>{
+    const s=Math.max(W/IW,H/IH),ox=(W-IW*s)/2,oy=H-IH*s;   // same crop as the picture: cover, 50% 100%
+    g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+    for(const f of flies){
+      const x=ox+s*(f.x+.5+f.far*(dx(f,t)-dx(f,0))),y=oy+s*(f.y+.5+f.far*(dy(f,t)-dy(f,0)));
+      const k=(f.from+t/f.beat)%1,a=.06+.94*(k<.8?1-ease((k-.4)/.25):ease((k-.9)/.1));   // lit, slow fade, dark, quick flare
+      const r=8*s,c=g.createRadialGradient(x,y,0,x,y,r);
+      c.addColorStop(0,`rgba(255,190,50,${a*.6})`);c.addColorStop(.4,`rgba(200,130,20,${a*.24})`);c.addColorStop(1,'rgba(160,90,0,0)');
+      g.fillStyle=c;g.fillRect(x-r,y-r,2*r,2*r);
+      g.fillStyle=`rgba(250,243,200,${a})`;g.beginPath();g.ellipse(x,y,1.4*s,2.2*s,0,0,7);g.fill();
+    }
+  };
+  const step=ms=>{if(!seen){last=0;return}t+=last?Math.min(.05,(ms-last)/1000):0;last=ms;paint();requestAnimationFrame(step)};
+  const size=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;paint()};
+  size();new ResizeObserver(size).observe(cv);requestAnimationFrame(step);
+  new IntersectionObserver(es=>{const was=seen;seen=es[es.length-1].isIntersecting;if(seen&&!was)requestAnimationFrame(step)}).observe(cv);
+}
+
 /* The encounter: scrolling puts the fireflies out one by one, until the last two become the figure's eyes. */
 {
   const meet=document.getElementById('meet'),cv=document.getElementById('flies'),g=cv.getContext('2d'),
@@ -212,6 +241,96 @@ if(!window.claude){
     f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
     box.append(f);f.focus();
   });
+}
+
+/* The end: three fireflies scuttle around the contacts: a dart, a dead stop, a quick turn. Now and then one opens its wing cases,
+   and only then does its light show. The bodies are the film's renders, cut into parts (img/fireflies.webp, one row each, heads to the
+   right: head, two wing cases, abdomen); legs and antennae are drawn, and a planted foot stays put while the body passes over it. */
+{
+  const cv=document.getElementById('walk'),g=cv.getContext('2d'),text=cv.parentNode.querySelector('p'),pic=new Image();
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2,any=(a,b)=>a+Math.random()*(b-a);
+  const LEGS=[[22,8,42,25,0],[12,10,14,33,1],[2,10,-20,30,0]];    // hip x,y, resting foot x,y, which half of the gait
+  // neck: where the wing cases hinge in the picture; shut, wide: their angle when closed and open
+  const bugs=[{x:.5,y:.24,h:1.07,neck:153,mid:51,shut:0,wide:.23},{x:.73,y:.51,h:-2.38,neck:139,mid:48,shut:-.2,wide:.03},{x:.26,y:.71,h:-1.2,neck:153,mid:47,shut:0,wide:.23}]
+    .map((b,i)=>({...b,i,gait:i*.3,to:b.h,v:0,top:0,wait:.3+i*.5,run:0,spin:9,t:i*2.1,open:still?1:0,wings:still,flip:1+i*2.2,feel:[0,0],feelTo:[0,0]}));
+  let W=0,H=0,D=1,u=1,last=0,seen=false;
+  // room around a point: below 0 it is on the contacts, over the edge or on top of another firefly
+  const room=(b,x,y)=>{
+    const dx=Math.abs(x-text.offsetLeft-text.offsetWidth/2)-text.offsetWidth/2,dy=Math.abs(y-text.offsetTop-text.offsetHeight/2)-text.offsetHeight/2;
+    let r=Math.min(Math.max(dx,dy)-48*u,x-45*u,W-45*u-x,y-45*u,H-85-y);
+    for(const o of bugs)if(o!==b)r=Math.min(r,Math.hypot(x-o.x,y-o.y)-95*u);
+    return r;
+  };
+  const decide=b=>{                                                // pick a direction and dart, or just twitch round on the spot
+    const twitch=Math.random()<.28,bolt=Math.random()<.14,far=(bolt?any(170,330):any(25,130))*u;
+    let best=-1e9;
+    for(let k=0;k<14;k++){
+      const h=b.h+(Math.random()<.5?-1:1)*(k<6?any(.1,1.1):any(.5,Math.PI)),c=Math.cos(h),s=Math.sin(h);
+      const r=Math.min(room(b,b.x+c*far*.35,b.y+s*far*.35),room(b,b.x+c*far*.7,b.y+s*far*.7),room(b,b.x+c*far,b.y+s*far));
+      if(r>best){best=r;b.to=h}
+      if(r>0)break;
+    }
+    b.run=twitch?0:far;b.top=(b.wings?any(18,40):bolt?any(210,280):any(70,170))*u;b.spin=any(7,15);
+    b.wait=Math.random()<.55?any(.04,.3):any(.5,1.9);              // the stop that follows
+  };
+  const move=(b,dt)=>{
+    b.t+=dt;
+    if((b.flip-=dt)<0){b.wings=!b.wings;b.flip=b.wings?any(1.1,3.2):any(2.5,8);if(b.wings){b.run=0;b.wait=any(.5,1.4)}}   // it stops to open them
+    b.open+=((b.wings?1:0)-b.open)*Math.min(1,dt*(b.wings?16:11));
+    const off=Math.atan2(Math.sin(b.to-b.h),Math.cos(b.to-b.h)),w=Math.sign(off)*Math.min(Math.abs(off),b.spin*dt);b.h+=w;
+    const going=b.run>0&&Math.abs(off)<.35;
+    b.v+=((going?b.top:0)-b.v)*Math.min(1,dt*(going?22:38));
+    const nx=b.x+Math.cos(b.h)*b.v*dt,ny=b.y+Math.sin(b.h)*b.v*dt,r=room(b,nx,ny);
+    if(r<0&&r<room(b,b.x,b.y)){b.run=0;b.v=0;b.wait=Math.min(b.wait,.25)}   // something in the way: stop short
+    else{b.x=nx;b.y=ny}
+    if(going){b.run-=b.v*dt;if(Math.random()<dt*5)b.to+=any(-.35,.35)}
+    else if(b.run<=0&&Math.abs(off)<.05&&(b.wait-=dt)<0)decide(b);
+    b.gait=(b.gait+(b.v*dt/u+Math.abs(w)*14)/32)%1;                // 32 units a cycle: each foot is down for 16
+    for(const k of[0,1]){if(Math.random()<dt*3.5)b.feelTo[k]=any(-6,6);b.feel[k]+=(b.feelTo[k]-b.feel[k])*Math.min(1,dt*20)}
+  };
+  const light=(x,y,r,stops)=>{const c=g.createRadialGradient(x,y,0,x,y,r);stops.forEach(([o,k])=>c.addColorStop(o,k));g.fillStyle=c;g.fillRect(x-r,y-r,2*r,2*r)};
+  const glow=b=>b.open*b.open*(.86+.14*Math.sin(b.t*9+b.i));
+  const lamp=b=>(b.neck-139-52)/2;                                 // the lit end of the abdomen
+  const paint=()=>{
+    g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+    g.globalCompositeOperation='lighter';
+    for(const b of bugs){const a=glow(b);if(a>.004)light(b.x+Math.cos(b.h)*lamp(b)*u,b.y+Math.sin(b.h)*lamp(b)*u,270*u,
+      [[0,`rgba(255,205,80,${a*.7})`],[.1,`rgba(235,165,45,${a*.45})`],[.3,`rgba(170,105,25,${a*.19})`],[.6,`rgba(90,60,20,${a*.06})`],[1,'rgba(60,40,10,0)']])}
+    g.globalCompositeOperation='source-over';
+    for(const b of bugs){
+      const a=glow(b),part=k=>g.drawImage(pic,k*200,(k===3?1:b.i)*100,200,100,0,0,200,100);
+      g.save();g.translate(b.x,b.y);g.rotate(b.h);g.scale(u,u);g.lineCap=g.lineJoin='round';
+      g.save();g.scale(1,.42);light(0,0,48,[[0,'rgba(0,0,0,.75)'],[.6,'rgba(0,0,0,.5)'],[1,'rgba(0,0,0,0)']]);g.restore();
+      for(const side of[-1,1])for(const[hx,hy,fx,fy,half]of LEGS){
+        const p=(b.gait+(half^(side>0)?.5:0))%1,down=p<.5,q=down?p*2:(p-.5)*2,x=fx+(down?8-16*q:-8+16*q*q*(3-2*q)),y=fy-(down?0:3*Math.sin(q*Math.PI));
+        const kx=hx+(x-hx)*.45+(fx>hx+8?-3:fx<hx-8?4:0),ky=hy+(y-hy)*.62+(down?0:2);
+        g.strokeStyle='#5a4231';g.lineWidth=3;g.beginPath();g.moveTo(hx,side*hy);g.lineTo(kx,side*ky);g.stroke();
+        g.strokeStyle='#4a3527';g.lineWidth=1.7;g.beginPath();g.moveTo(kx,side*ky);g.lineTo(x,side*y);g.lineTo(x+(fx<0?-3:3),side*(y+2));g.stroke();
+      }
+      g.strokeStyle='#5a4231';g.lineWidth=1.3;
+      const nose=(b.neck-153)/2;
+      for(const k of[0,1]){const side=k?1:-1,s=b.feel[k];g.beginPath();g.moveTo(nose+40,side*4);g.quadraticCurveTo(nose+49,side*6,nose+57-s*.4,side*(14+s));g.stroke()}
+      g.scale(.5,.5);g.translate(-100,-50);
+      // abdomen, drawn in a little while the wing cases are shut, with its light; then the cases over it; then the head
+      const n=.8+.2*b.open;
+      g.save();g.translate(b.neck,b.mid);g.scale(n,n);g.translate(-139,-48);part(3);
+      g.globalCompositeOperation='lighter';light(45,48,46,[[0,`rgba(255,240,150,${a})`],[.4,`rgba(255,200,70,${a*.6})`],[1,'rgba(255,150,20,0)']]);
+      g.restore();
+      const turn=b.shut+(b.wide-b.shut)*b.open+(b.open>.5?.012*Math.sin(b.t*70):0);
+      for(const side of[-1,1]){g.save();g.translate(b.neck-3,b.mid+side*4);g.rotate(-side*turn);g.translate(3-b.neck,-b.mid-side*4);part(side<0?1:2);g.restore()}
+      part(0);
+      g.globalCompositeOperation='lighter';light(b.neck-94,b.mid,70,[[0,`rgba(255,215,110,${a*.4})`],[1,'rgba(255,150,20,0)']]);
+      g.restore();
+    }
+  };
+  const step=ms=>{if(!seen){last=0;return}const dt=last?Math.min(.05,(ms-last)/1000):0;last=ms;bugs.forEach(b=>move(b,dt));paint();requestAnimationFrame(step)};
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight,kx=W?w/W:w,ky=H?h/H:h;W=w;H=h;D=Math.min(devicePixelRatio||1,2);u=Math.max(58,Math.min(112,W*.064))/108;
+    for(const b of bugs){b.x*=kx;b.y*=ky}cv.width=W*D;cv.height=H*D;paint()};
+  pic.onload=()=>{
+    new ResizeObserver(size).observe(cv);size();
+    if(!still)new IntersectionObserver(es=>{const was=seen;seen=es[es.length-1].isIntersecting;if(seen&&!was)requestAnimationFrame(step)}).observe(cv);
+  };
+  pic.src='img/fireflies.webp';
 }
 
 /* The ground takes its colour from the pictures around it. */

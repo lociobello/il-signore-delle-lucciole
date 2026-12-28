@@ -17,9 +17,10 @@ a:hover{color:var(--glow)}
 .defs{position:absolute;width:0;height:0}
 .type{height:auto;margin-inline:auto;fill:currentColor;overflow:visible}
 
-/* cover: the wood comes up out of black, then the title */
+/* cover: picture and title, visible at once */
 .cover{position:relative;height:100svh;min-height:540px;background:var(--night);color:var(--glow);text-align:center;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(56px,11svh,130px) 20px clamp(36px,8svh,90px)}
-.cover>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 100%}
+.cover img,.cover canvas{position:absolute;inset:0;width:100%;height:100%}
+.cover img{object-fit:cover;object-position:50% 100%}
 .cover>div,.cover>p{position:relative}
 .cover h1+.type{margin-top:clamp(16px,2vw,30px)}
 
@@ -90,20 +91,13 @@ figcaption .type{margin-inline:0}
 .play:hover{background:var(--glow);color:var(--night);border-color:var(--glow)}
 .play svg{width:13px;fill:currentColor}
 
-/* the end: cut to daylight, June 1945 */
-footer{position:relative;min-height:100svh;background:#fffcf5;color:#1c1c1a;text-align:center;display:grid;place-items:center;padding:120px var(--m)}
-footer a:hover{color:inherit;text-decoration-thickness:2px}
-footer :focus-visible{outline-color:#1c1c1a}
+/* the end: night again, lit only by the fireflies */
+footer{position:relative;min-height:100svh;overflow:hidden;text-align:center;display:grid;place-items:center;padding:120px var(--m)}
+footer canvas{position:absolute;inset:0;width:100%;height:100%}
 footer p{position:relative;font-size:clamp(18px,1.5vw,24px);line-height:1.6}
-footer img{position:absolute;width:clamp(58px,6.4vw,112px)}
-.fa{left:47%;top:19%}.fb{left:70%;top:46%}.fc{left:23%;top:66%}
-.fine{position:absolute;inset:auto var(--m) 28px;display:flex;justify-content:space-between;color:#6f6c65;font-size:14px}
+.fine{position:absolute;inset:auto var(--m) 28px;display:flex;justify-content:space-between;color:var(--dim);font-size:14px}
 
 @media(prefers-reduced-motion:no-preference){
-  .cover>img{animation:rise 3.6s ease-out both}
-  .cover>div{animation:rise 1.8s 1.5s ease-out both}
-  .cover>p{animation:rise 1.8s 2.3s ease-out both}
-  @keyframes rise{from{opacity:0}}
   /* light: each picture brightens as it arrives and darkens as it leaves, like dusk */
   @supports(animation-timeline:view()){
     .full>img,.frame>img,.hang img,.off>img{animation:dusk linear both;animation-timeline:view()}
