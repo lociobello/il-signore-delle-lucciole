@@ -1,6 +1,6 @@
-/* Unmodified desktop files, for private preview. Swap for the licensed webfonts before going public. */
-@font-face{font-family:"Akzidenz-Grotesk Pro";src:url(fonts/AkzidenzGroteskPro-Regular.otf) format("opentype");font-display:swap}
-@font-face{font-family:"Akzidenz-Grotesk Pro";font-style:italic;src:url(fonts/AkzidenzGroteskPro-Italic.otf) format("opentype");font-display:swap}
+/* Local Akzidenz-Grotesk Pro font files. */
+@font-face{font-family:"Akzidenz-Grotesk Pro";src:url(fonts/akzidenz/Akzidenz%20Grotesk%20Pro%20Regular%20Regular.otf) format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Akzidenz-Grotesk Pro";src:url(fonts/akzidenz/Akzidenz%20Grotesk%20Pro%20Regular%20Italic.otf) format("opentype");font-style:italic;font-weight:400;font-display:swap}
 
 :root{color-scheme:only dark;--ground:#060a17;--ink:#e9e4d6;--dim:#a5a5a8;--rule:#e9e4d62e;--night:#03060f;--glow:#ffff00;
   --text:"Akzidenz-Grotesk Pro","Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--m:clamp(18px,3.4vw,64px);--air:clamp(110px,17vw,280px);--k:.9}
