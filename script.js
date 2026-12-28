@@ -52,10 +52,30 @@
   addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);
 }
 
+/* The story: pictures hold still. Each lights up from black, then fades as its words scroll away, and the next takes its place. */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const tales=[...document.querySelectorAll('.tale')],ramp=(p,a,b)=>{const t=Math.min(1,Math.max(0,(p-a)/(b-a)));return t*t*(3-2*t)};
+  tales.forEach(t=>t.classList.add('live'));
+  const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,pic:el.querySelector('figure'),words:el.querySelector('.words')}));
+  let queued=false;
+  const draw=()=>{
+    queued=false;
+    const narrow=innerWidth<=820;
+    for(const{el,pic,words}of scenes){
+      const r=el.getBoundingClientRect(),vh=pic.offsetHeight,at=-r.top/vh,end=r.height/vh-1;       // in screens: 0 when it is in place, end when it lets go
+      let o=ramp(at,0,.4)*(1-ramp(at,end-.55,end-.05));
+      if(narrow&&words)o*=1-.6*ramp(at,.2,.6);                      // on phones the words cover the picture, so it sinks back
+      pic.style.opacity=o;
+    }
+  };
+  const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
+}
+
 /* The encounter: scrolling puts the fireflies out one by one, until the last two become the figure's eyes. */
 {
   const meet=document.getElementById('meet'),cv=document.getElementById('flies'),g=cv.getContext('2d'),
-    lord=document.getElementById('lord'),ears=document.getElementById('ears'),lines=[...meet.querySelectorAll('.says p')];
+    lord=document.getElementById('lord'),ears=document.getElementById('ears'),lines=[...meet.querySelectorAll('.says p')],stage=meet.querySelector('.stage');
   const EYES=[[703/1440,496/1080],[740/1440,495/1080]];            // eye positions inside lord.jpg
   const ramp=(p,a,b)=>{const t=Math.min(1,Math.max(0,(p-a)/(b-a)));return t*t*(3-2*t)};
   const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(1944);
@@ -67,11 +87,12 @@
     const size=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D};
     const draw=ms=>{
       if(!seen)return;
-      const t=ms/1000,r=meet.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+      const t=ms/1000,r=meet.getBoundingClientRect(),vh=r.height/6.5,at=-r.top/vh,p=Math.min(1,Math.max(0,(at-.4)/4.6));   // 6.5 screens tall, see the style
+      stage.style.opacity=ramp(at,0,.4)*(1-ramp(at,5,5.5));
       lord.style.opacity=ramp(p,.36,.56)*(1-ramp(p,.76,.84));
       ears.style.opacity=ramp(p,.8,.9);
       const n=p<.3?0:p<.56?1:p<.8?2:3;lines.forEach((l,i)=>l.classList.toggle('on',i===n));
-      const s=Math.max(W/1440,H/1080),ox=(W-1440*s)/2,oy=(H-1080*s)/2,u=Math.max(.8,Math.min(W,H)/700);
+      const s=lord.offsetWidth/1440,ox=lord.offsetLeft,oy=lord.offsetTop,u=Math.max(.8,Math.min(W,H)/700);
       g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
       flies.forEach((f,i)=>{
         const last=i-52,pull=last>=0?ramp(p,.2,.36):0;
@@ -197,10 +218,4 @@ if(!window.claude){
     if(!still)new IntersectionObserver(es=>{const was=seen;seen=es[es.length-1].isIntersecting;if(seen&&!was)requestAnimationFrame(step)}).observe(cv);
   };
   pic.src='img/fireflies.webp';
-}
-
-/* The ground takes its colour from the pictures around it. */
-{
-  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)document.body.style.backgroundColor=e.target.dataset.ground},{rootMargin:'-50% 0px -50% 0px'});
-  document.querySelectorAll('[data-ground]').forEach(e=>io.observe(e));
 }
